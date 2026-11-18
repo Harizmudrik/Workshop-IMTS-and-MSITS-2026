@@ -47,6 +47,7 @@ import {
 const UNDP_MAP_URL = "https://maps.app.goo.gl/2bnKY1URW6v53eJJA";
 const BPS_MAP_URL = "https://maps.app.goo.gl/6JR4BWwpmrwfWMvz9";
 const REGISTRATION_URL = "http://s.bps.go.id/registform";
+const AGENDA_PDF_URL = "https://license365bps-my.sharepoint.com/:b:/g/personal/pbi_license365bps_onmicrosoft_com/IQC_GHdRXekvQJOJzxAXzJdOAck3Wau9CW5ZhI7Krp7oYws?e=loJGEo";
 
 const delegates = [
   { name: "Indonesia", src: "/assets/benderaIndo.avif", isHost: true },
@@ -1020,8 +1021,31 @@ export default function BimpEagaLandingPage() {
               <ExternalLink className="w-4 h-4 text-white/80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform flex-shrink-0 ml-1" />
             </a>
 
+            {/* Direct Agenda PDF Card */}
+            <a
+              href={AGENDA_PDF_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between px-4 py-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:scale-[1.02] hover:border-orange-300 transition-all duration-200 text-left"
+              title="Open Official Workshop Agenda (PDF)"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors bg-orange-50 text-orange-500 group-hover:bg-orange-500 group-hover:text-white">
+                  <Calendar className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <span className="font-bold text-xs sm:text-sm text-slate-800 block truncate group-hover:text-orange-600 transition-colors">
+                    Agenda
+                  </span>
+                  <span className="text-[10px] text-slate-400 block truncate">
+                    Workshop Schedule (PDF)
+                  </span>
+                </div>
+              </div>
+              <ArrowUpRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-orange-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 ml-1" />
+            </a>
+
             {[
-              { key: "agenda", label: "Agenda", sub: "Workshop Schedule", Icon: Calendar, color: "orange" },
               { key: "materials", label: "Materials", sub: "Presentations & Files", Icon: Folder, color: "blue" },
               { key: "moments", label: "Moments", sub: "Photo Gallery", Icon: Camera, color: "emerald" },
               { key: "certificate", label: "Certificate", sub: "Attendance Certificate", Icon: Award, color: "amber" },
@@ -1034,9 +1058,7 @@ export default function BimpEagaLandingPage() {
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div
                     className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${
-                      color === "orange"
-                        ? "bg-orange-50 text-orange-500 group-hover:bg-orange-500 group-hover:text-white"
-                        : color === "blue"
+                      color === "blue"
                         ? "bg-blue-50 text-[#0B1E43] group-hover:bg-[#0B1E43] group-hover:text-white"
                         : color === "emerald"
                         ? "bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white"
@@ -1936,6 +1958,16 @@ export default function BimpEagaLandingPage() {
                 </li>
                 <li>
                   <a
+                    href={AGENDA_PDF_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-orange-400 transition-colors inline-flex items-center gap-1"
+                  >
+                    <ExternalLink className="w-3 h-3 text-orange-400" /> Workshop Agenda (PDF)
+                  </a>
+                </li>
+                <li>
+                  <a
                     href={UNDP_MAP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -2191,7 +2223,19 @@ export default function BimpEagaLandingPage() {
                 <div className="w-10 h-10 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center mb-3">
                   <Calendar className="w-5 h-5" />
                 </div>
-                <h3 className="text-base font-bold text-[#0B1E43]">Workshop Agenda</h3>
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <h3 className="text-base font-bold text-[#0B1E43]">Workshop Agenda</h3>
+                  <a
+                    href={AGENDA_PDF_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-sm transition-all"
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>Open Official PDF</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
                 <p className="text-xs text-slate-500 mt-1">7 – 11 December 2026 &bull; UNDP Indonesia, 9th Floor</p>
                 <div className="mt-4 space-y-2.5 text-xs text-slate-600">
                   {[
