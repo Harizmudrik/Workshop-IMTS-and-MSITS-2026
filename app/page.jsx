@@ -47,7 +47,7 @@ import {
 const UNDP_MAP_URL = "https://maps.app.goo.gl/2bnKY1URW6v53eJJA";
 const BPS_MAP_URL = "https://maps.app.goo.gl/6JR4BWwpmrwfWMvz9";
 const REGISTRATION_URL = "http://s.bps.go.id/registform";
-const AGENDA_PDF_URL = "https://license365bps-my.sharepoint.com/:b:/g/personal/pbi_license365bps_onmicrosoft_com/IQCsxDOHtqWRQqdagCAHTyRjAU12L3xsKrUGH9pnvMvl_lY?e=AeGG2U";
+const AGENDA_PDF_URL = "http://s.bps.go.id/agenda_imts_msits_2026";
 
 const delegates = [
   { name: "Indonesia", src: "/assets/benderaIndo.avif", isHost: true },
@@ -692,7 +692,11 @@ export default function BimpEagaLandingPage() {
                   and Manual on Statistics of International Trade in Services{" "}
                   <span className="text-orange-400 font-black">(MSITS 2026)</span>
                 </h1>
-                <p className="text-slate-300 text-xs sm:text-sm mt-2.5 leading-relaxed">
+                <p className="mt-2 inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm font-bold text-orange-300 tracking-wide">
+                  <Calendar className="w-4 h-4 text-orange-400 flex-shrink-0" />
+                  <span>7 – 11 December 2026 &bull; Jakarta, Indonesia</span>
+                </p>
+                <p className="text-slate-300 text-xs sm:text-sm mt-2 leading-relaxed">
                   Joint international capacity-building workshop organized by the United Nations Statistics Division (UNSD) and hosted by BPS-Statistics Indonesia for ASEAN delegates and international statistical experts.
                 </p>
               </div>
