@@ -47,7 +47,7 @@ import {
 const UNDP_MAP_URL = "https://maps.app.goo.gl/2bnKY1URW6v53eJJA";
 const BPS_MAP_URL = "https://maps.app.goo.gl/6JR4BWwpmrwfWMvz9";
 const REGISTRATION_URL = "http://s.bps.go.id/registform";
-const AGENDA_PDF_URL = "http://s.bps.go.id/agenda_imts_msits_2026";
+const AGENDA_PDF_URL = "https://license365bps-my.sharepoint.com/:b:/g/personal/pbi_license365bps_onmicrosoft_com/IQC7qQQrvHHNT4GHwJqw0VGGAbwEk3yhcVBZjBs2ZDInnAU";
 
 const delegates = [
   { name: "Indonesia", src: "/assets/benderaIndo.avif", isHost: true },
