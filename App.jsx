@@ -48,6 +48,7 @@ const UNDP_MAP_URL = "https://maps.app.goo.gl/2bnKY1URW6v53eJJA";
 const BPS_MAP_URL = "https://maps.app.goo.gl/6JR4BWwpmrwfWMvz9";
 const REGISTRATION_URL = "http://s.bps.go.id/registform";
 const AGENDA_PDF_URL = "https://s.bps.go.id/agenda_imts_msits_2026";
+const MATERIALS_URL = "https://s.bps.go.id/materials_ws_2026";
 
 const delegates = [
   { name: "Indonesia", src: "/assets/benderaIndo.avif", isHost: true },
@@ -371,58 +372,106 @@ export default function BimpEagaLandingPage() {
             : "bg-white/95 backdrop-blur-md border-b border-slate-200"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-          {/* Official Partnership Logos: UNSD & BPS-Statistics Indonesia */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
-            {/* UNSD Logo (Fully Responsive on Mobile/Tablet/Desktop) */}
-            <a
-              href="#overview"
-              className="flex items-center hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-orange-500 rounded-lg p-0.5"
-              title="United Nations Statistics Division (UNSD)"
-            >
-              <img
-                src="/assets/logo.jpeg"
-                width="210"
-                height="42"
-                onError={(e) => { e.currentTarget.src = "/assets/logo.jpeg"; }}
-                alt="United Nations Statistics Division (UNSD) Logo"
-                className="h-5 sm:h-6 lg:h-7 w-auto object-contain max-w-[105px] xs:max-w-[125px] sm:max-w-[175px] lg:max-w-[210px] flex-shrink-0"
-              />
-            </a>
+        <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 xl:px-8 h-12 sm:h-20 flex items-center justify-between gap-2">
+          {/* Mobile Top Bar Title (< 640px) */}
+          <a
+            href="#overview"
+            className="flex sm:hidden items-center gap-1.5 min-w-0"
+            title="UNSD Workshop IMTS & MSITS 2026"
+          >
+            <span className="inline-block w-2 h-2 rounded-full bg-orange-500 flex-shrink-0" />
+            <span className="text-[11px] font-extrabold text-[#0B1E43] tracking-tight truncate">
+              IMTS &amp; MSITS 2026
+            </span>
+          </a>
 
-            {/* Subtle Divider */}
-            <div className="h-4 sm:h-5 lg:h-6 w-px bg-slate-300 mx-0.5 sm:mx-1 flex-shrink-0" aria-hidden="true" />
-
-            {/* BPS-Statistics Indonesia Logo & Label */}
+          {/* Official Partnership Logos (sm+): BPS -> UNSD -> UNCTAD -> WTO */}
+          <div className="hidden sm:flex items-center gap-1.5 md:gap-2 lg:gap-1.5 xl:gap-2.5 min-w-0">
+            {/* 1. BPS-Statistics Indonesia (Leftmost) */}
             <a
               href="https://www.bps.go.id"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1 sm:gap-2 hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-sky-500 rounded-lg p-0.5"
+              className="flex items-center gap-1 md:gap-1.5 hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-sky-500 rounded-lg p-0.5 flex-shrink-0"
               title="BPS-Statistics Indonesia (Official Host)"
             >
               <img
                 src="/assets/LogoBPS.svg"
-                width="34"
-                height="26"
+                width="32"
+                height="25"
                 alt="BPS-Statistics Indonesia Logo"
-                className="h-5 sm:h-6 lg:h-7 w-auto max-h-5 sm:max-h-6 lg:max-h-7 max-w-[28px] sm:max-w-[34px] lg:max-w-[38px] object-contain drop-shadow-sm flex-shrink-0"
+                className="h-5 md:h-[22px] lg:h-5 xl:h-6 w-auto max-w-[28px] xl:max-w-[32px] object-contain drop-shadow-sm flex-shrink-0"
               />
               <div className="flex flex-col text-left leading-none">
-                <span className="text-[9px] sm:text-[11px] lg:text-[11.5px] font-black text-[#0B1E43] tracking-tight uppercase whitespace-nowrap">
-                  <span className="inline sm:hidden">BPS RI</span>
-                  <span className="hidden sm:inline">BPS-Statistics Indonesia</span>
+                <span className="text-[9.5px] md:text-[10.5px] lg:text-[9.5px] xl:text-[10.5px] font-black italic text-[#0B1E43] tracking-tight uppercase whitespace-nowrap">
+                  <span className="inline md:hidden lg:inline xl:hidden">BPS RI</span>
+                  <span className="hidden md:inline lg:hidden xl:inline">BPS-Statistics Indonesia</span>
                 </span>
-                <span className="text-[6.5px] sm:text-[7.5px] lg:text-[8px] font-bold text-orange-600 tracking-wider uppercase mt-0.5 whitespace-nowrap">
-                  <span className="inline sm:hidden">HOST</span>
-                  <span className="hidden sm:inline">Host Country</span>
+                <span className="text-[6.5px] xl:text-[7px] font-bold text-orange-600 tracking-wider uppercase mt-0.5 whitespace-nowrap">
+                  Host Country
                 </span>
               </div>
+            </a>
+
+            <div className="h-4 xl:h-5 w-px bg-slate-300 flex-shrink-0" aria-hidden="true" />
+
+            {/* 2. United Nations DESA / UNSD */}
+            <a
+              href="#overview"
+              className="flex items-center hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-orange-500 rounded-lg p-0.5 flex-shrink-0"
+              title="United Nations Statistics Division (UNSD)"
+            >
+              <img
+                src="/assets/logo.jpeg"
+                width="160"
+                height="32"
+                onError={(e) => { e.currentTarget.src = "/assets/logo.jpeg"; }}
+                alt="United Nations Statistics Division (UNSD) Logo"
+                className="h-4 md:h-[18px] lg:h-4 xl:h-[19px] w-auto max-w-[115px] md:max-w-[140px] lg:max-w-[120px] xl:max-w-[155px] object-contain flex-shrink-0"
+              />
+            </a>
+
+            <div className="h-4 xl:h-5 w-px bg-slate-300 flex-shrink-0" aria-hidden="true" />
+
+            {/* 3. UNCTAD (UN Trade & Development) */}
+            <a
+              href="https://unctad.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-sky-500 rounded-lg p-0.5 flex-shrink-0"
+              title="UN Trade and Development (UNCTAD)"
+            >
+              <img
+                src="/assets/logoUNCTAD.png"
+                width="108"
+                height="23"
+                alt="UN Trade and Development (UNCTAD) Logo"
+                className="h-4 md:h-[18px] lg:h-4 xl:h-[19px] w-auto max-w-[82px] md:max-w-[98px] lg:max-w-[86px] xl:max-w-[106px] object-contain flex-shrink-0"
+              />
+            </a>
+
+            <div className="h-4 xl:h-5 w-px bg-slate-300 flex-shrink-0" aria-hidden="true" />
+
+            {/* 4. World Trade Organization (Rightmost) */}
+            <a
+              href="https://www.wto.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-sky-500 rounded-lg p-0.5 flex-shrink-0"
+              title="World Trade Organization (WTO)"
+            >
+              <img
+                src="/assets/logoWTO.png"
+                width="90"
+                height="27"
+                alt="World Trade Organization (WTO) Logo"
+                className="h-5 md:h-[22px] lg:h-5 xl:h-6 w-auto max-w-[72px] md:max-w-[86px] lg:max-w-[76px] xl:max-w-[90px] object-contain flex-shrink-0"
+              />
             </a>
           </div>
 
           {/* Desktop & Laptop Navigation (Optimized starting from lg: 1024px) */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 flex-shrink-0">
             {/* Primary Direct Links */}
             {[
               { label: "Overview", id: "overview" },
@@ -434,7 +483,7 @@ export default function BimpEagaLandingPage() {
               <a
                 key={id}
                 href={`#${id}`}
-                className="px-2.5 py-1.5 xl:px-3 text-[13px] font-extrabold text-slate-700 hover:text-orange-600 hover:bg-orange-50/80 active:bg-orange-100 rounded-xl transition-all duration-150 tracking-tight"
+                className="px-2 py-1.5 xl:px-2.5 text-[12px] xl:text-[13px] font-extrabold text-slate-700 hover:text-orange-600 hover:bg-orange-50/80 active:bg-orange-100 rounded-xl transition-all duration-150 tracking-tight whitespace-nowrap"
               >
                 {label}
               </a>
@@ -449,7 +498,7 @@ export default function BimpEagaLandingPage() {
               <button
                 type="button"
                 onClick={() => setGuideDropdown(!guideDropdown)}
-                className={`flex items-center gap-1 px-2.5 py-1.5 xl:px-3 text-[13px] font-extrabold rounded-xl transition-all duration-150 tracking-tight cursor-pointer ${
+                className={`flex items-center gap-1 px-2 py-1.5 xl:px-2.5 text-[12px] xl:text-[13px] font-extrabold rounded-xl transition-all duration-150 tracking-tight cursor-pointer whitespace-nowrap ${
                   guideDropdown
                     ? "text-orange-600 bg-orange-50"
                     : "text-slate-700 hover:text-orange-600 hover:bg-orange-50/80"
@@ -564,6 +613,74 @@ export default function BimpEagaLandingPage() {
           </div>
         </div>
 
+        {/* Mobile 4-Logo Partner Strip (< 640px): BPS -> UNSD -> UNCTAD -> WTO */}
+        <div className="sm:hidden border-t border-slate-100 bg-slate-50/95 px-2.5 h-10 flex items-center justify-between gap-1">
+          <a
+            href="https://www.bps.go.id"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1 flex-shrink-0"
+            title="BPS-Statistics Indonesia"
+          >
+            <img
+              src="/assets/LogoBPS.svg"
+              width="22"
+              height="17"
+              alt="BPS-Statistics Indonesia Logo"
+              className="h-4 w-auto object-contain"
+            />
+            <span className="text-[8px] font-black italic text-[#0B1E43] uppercase tracking-tight">BPS</span>
+          </a>
+
+          <div className="h-3.5 w-px bg-slate-300 flex-shrink-0" aria-hidden="true" />
+
+          <a href="#overview" className="flex items-center flex-shrink-0" title="UNSD">
+            <img
+              src="/assets/logo.jpeg"
+              width="95"
+              height="14"
+              alt="United Nations Statistics Division (UNSD) Logo"
+              className="h-3.5 w-auto max-w-[92px] object-contain"
+            />
+          </a>
+
+          <div className="h-3.5 w-px bg-slate-300 flex-shrink-0" aria-hidden="true" />
+
+          <a
+            href="https://unctad.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center flex-shrink-0"
+            title="UNCTAD"
+          >
+            <img
+              src="/assets/logoUNCTAD.png"
+              width="72"
+              height="15"
+              alt="UN Trade and Development (UNCTAD) Logo"
+              className="h-3.5 w-auto max-w-[72px] object-contain"
+            />
+          </a>
+
+          <div className="h-3.5 w-px bg-slate-300 flex-shrink-0" aria-hidden="true" />
+
+          <a
+            href="https://www.wto.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center flex-shrink-0"
+            title="World Trade Organization (WTO)"
+          >
+            <img
+              src="/assets/logoWTO.png"
+              width="62"
+              height="18"
+              alt="World Trade Organization (WTO) Logo"
+              className="h-4 w-auto max-w-[62px] object-contain"
+            />
+          </a>
+        </div>
+
         {/* Mobile & Tablet Drawer (< lg: 1024px) */}
         {mobileNav && (
           <div className="lg:hidden border-t border-slate-200 bg-white shadow-2xl px-4 py-4 max-h-[calc(100vh-64px)] sm:max-h-[calc(100vh-80px)] overflow-y-auto animate-in slide-in-from-top-2 duration-200">
@@ -663,7 +780,7 @@ export default function BimpEagaLandingPage() {
       </header>
 
       {/* Spacer to prevent layout shift beneath fixed header */}
-      <div className="h-16 sm:h-20" />
+      <div className="h-[88px] sm:h-20" />
 
       {/* ──────────────────────────────────────────────────────────
           HERO (Symmetrical & Non-Redundant Layout)
@@ -682,7 +799,7 @@ export default function BimpEagaLandingPage() {
             <div className="lg:col-span-7 space-y-4">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.08] backdrop-blur-md border border-white/[0.12] text-orange-400 text-[11px] font-bold uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5 text-orange-400" />
-                <span>United Nations Statistics Division (UNSD) &bull; Host: BPS-Statistics Indonesia</span>
+                <span>UNSD &bull; UNCTAD &bull; WTO &bull; Host: BPS-Statistics Indonesia</span>
               </div>
 
               <div>
@@ -697,7 +814,7 @@ export default function BimpEagaLandingPage() {
                   <span>7 – 11 December 2026 &bull; Jakarta, Indonesia</span>
                 </p>
                 <p className="text-slate-300 text-xs sm:text-sm mt-2 leading-relaxed">
-                  Joint international capacity-building workshop organized by the United Nations Statistics Division (UNSD) and hosted by BPS-Statistics Indonesia for ASEAN delegates and international statistical experts.
+                  The Workshop is organized by UNSD in cooperation with UNCTAD and WTO and hosted by BPS-Statistics Indonesia
                 </p>
               </div>
 
@@ -1049,8 +1166,31 @@ export default function BimpEagaLandingPage() {
               <ArrowUpRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-orange-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 ml-1" />
             </a>
 
+            {/* Direct Materials Link Card */}
+            <a
+              href={MATERIALS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between px-4 py-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:scale-[1.02] hover:border-orange-300 transition-all duration-200 text-left"
+              title="Open Workshop Materials & Presentations"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors bg-blue-50 text-[#0B1E43] group-hover:bg-[#0B1E43] group-hover:text-white">
+                  <Folder className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <span className="font-bold text-xs sm:text-sm text-slate-800 block truncate group-hover:text-orange-600 transition-colors">
+                    Materials
+                  </span>
+                  <span className="text-[10px] text-slate-400 block truncate">
+                    Presentations & Files
+                  </span>
+                </div>
+              </div>
+              <ArrowUpRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-orange-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 ml-1" />
+            </a>
+
             {[
-              { key: "materials", label: "Materials", sub: "Presentations & Files", Icon: Folder, color: "blue" },
               { key: "moments", label: "Moments", sub: "Photo Gallery", Icon: Camera, color: "emerald" },
               { key: "certificate", label: "Certificate", sub: "Attendance Certificate", Icon: Award, color: "amber" },
             ].map(({ key, label, sub, Icon, color }) => (
@@ -1062,9 +1202,7 @@ export default function BimpEagaLandingPage() {
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div
                     className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${
-                      color === "blue"
-                        ? "bg-blue-50 text-[#0B1E43] group-hover:bg-[#0B1E43] group-hover:text-white"
-                        : color === "emerald"
+                      color === "emerald"
                         ? "bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white"
                         : "bg-amber-50 text-amber-600 group-hover:bg-amber-600 group-hover:text-white"
                     }`}
@@ -1875,52 +2013,73 @@ export default function BimpEagaLandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/[0.08]">
             <div className="md:col-span-5 space-y-3">
-              {/* Joint Organizers Partnership Badge (Compact & Single-Row) */}
-              <div className="inline-flex items-center gap-2 sm:gap-2.5 px-3 py-1.5 rounded-xl bg-white/95 border border-white/20 shadow-sm max-w-full">
-                {/* UNSD Logo */}
-                <img
-                  src="/assets/logo.jpeg"
-                  width="155"
-                  height="32"
-                  onError={(e) => { e.currentTarget.src = "/assets/logo.jpeg"; }}
-                  alt="United Nations Statistics Division (UNSD) Logo"
-                  className="h-5 sm:h-6 w-auto object-contain max-w-[130px] sm:max-w-[155px] flex-shrink-0"
-                />
-
-                {/* Subtle Divider */}
-                <div className="h-4 sm:h-5 w-px bg-slate-300" aria-hidden="true" />
-
-                {/* BPS Logo + Label */}
+              {/* Joint Organizers Partnership Badge (BPS -> UNSD -> UNCTAD -> WTO) */}
+              <div className="inline-flex flex-wrap items-center gap-2 sm:gap-2.5 px-3 py-2 rounded-xl bg-white/95 border border-white/20 shadow-sm max-w-full">
+                {/* 1. BPS-Statistics Indonesia (Leftmost) */}
                 <a
                   href="https://www.bps.go.id"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 hover:opacity-85 transition-opacity"
+                  className="flex items-center gap-1.5 hover:opacity-85 transition-opacity flex-shrink-0"
                   title="BPS-Statistics Indonesia"
                 >
                   <img
                     src="/assets/LogoBPS.svg"
-                    width="34"
-                    height="26"
+                    width="28"
+                    height="22"
                     alt="BPS-Statistics Indonesia Logo"
-                    className="h-5 sm:h-6 w-auto max-h-5 sm:max-h-6 max-w-[28px] sm:max-w-[34px] object-contain flex-shrink-0"
+                    className="h-4 sm:h-5 w-auto object-contain flex-shrink-0"
                   />
                   <div className="flex flex-col text-left leading-none">
-                    <span className="text-[9.5px] sm:text-[10px] md:text-[10.5px] font-black text-[#0B1E43] tracking-tight uppercase whitespace-nowrap">
+                    <span className="text-[8.5px] sm:text-[9.5px] font-black italic text-[#0B1E43] tracking-tight uppercase whitespace-nowrap">
                       BPS-Statistics Indonesia
                     </span>
-                    <span className="text-[6.5px] sm:text-[7px] md:text-[7.5px] font-bold text-orange-600 uppercase tracking-wider mt-0.5 whitespace-nowrap">
+                    <span className="text-[6px] sm:text-[6.5px] font-bold text-orange-600 uppercase tracking-wider mt-0.5 whitespace-nowrap">
                       Host Country
                     </span>
                   </div>
                 </a>
+
+                <div className="h-4 w-px bg-slate-300" aria-hidden="true" />
+
+                {/* 2. UNSD Logo */}
+                <img
+                  src="/assets/logo.jpeg"
+                  width="130"
+                  height="26"
+                  onError={(e) => { e.currentTarget.src = "/assets/logo.jpeg"; }}
+                  alt="United Nations Statistics Division (UNSD) Logo"
+                  className="h-3.5 sm:h-4 w-auto max-w-[110px] sm:max-w-[125px] object-contain flex-shrink-0"
+                />
+
+                <div className="h-4 w-px bg-slate-300" aria-hidden="true" />
+
+                {/* 3. UNCTAD Logo */}
+                <img
+                  src="/assets/logoUNCTAD.png"
+                  width="88"
+                  height="19"
+                  alt="UN Trade and Development (UNCTAD) Logo"
+                  className="h-3.5 sm:h-4 w-auto max-w-[80px] sm:max-w-[90px] object-contain flex-shrink-0"
+                />
+
+                <div className="h-4 w-px bg-slate-300" aria-hidden="true" />
+
+                {/* 4. WTO Logo (Rightmost) */}
+                <img
+                  src="/assets/logoWTO.png"
+                  width="76"
+                  height="23"
+                  alt="World Trade Organization (WTO) Logo"
+                  className="h-4 sm:h-5 w-auto max-w-[68px] sm:max-w-[78px] object-contain flex-shrink-0"
+                />
               </div>
 
               <h3 className="text-sm font-bold text-white pt-1">
                 Workshop on IMTS 2026 & MSITS 2026
               </h3>
               <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-                United Nations Statistics Division (UNSD) workshop on International Merchandise Trade Statistics and Manual on Statistics of International Trade in Services, proudly hosted by BPS-Statistics Indonesia.
+                The Workshop is organized by UNSD in cooperation with UNCTAD and WTO and hosted by BPS-Statistics Indonesia.
               </p>
             </div>
 
@@ -1968,6 +2127,16 @@ export default function BimpEagaLandingPage() {
                     className="hover:text-orange-400 transition-colors inline-flex items-center gap-1"
                   >
                     <ExternalLink className="w-3 h-3 text-orange-400" /> Workshop Agenda (PDF)
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={MATERIALS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-orange-400 transition-colors inline-flex items-center gap-1"
+                  >
+                    <ExternalLink className="w-3 h-3 text-orange-400" /> Workshop Materials
                   </a>
                 </li>
                 <li>
@@ -2261,7 +2430,19 @@ export default function BimpEagaLandingPage() {
                 <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0B1E43] flex items-center justify-center mb-3">
                   <Folder className="w-5 h-5" />
                 </div>
-                <h3 className="text-base font-bold text-[#0B1E43]">Session Materials & Documents</h3>
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <h3 className="text-base font-bold text-[#0B1E43]">Session Materials & Documents</h3>
+                  <a
+                    href={MATERIALS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#0B1E43] hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition-all"
+                  >
+                    <Folder className="w-3.5 h-3.5" />
+                    <span>Open Materials</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
                 <p className="text-xs text-slate-500 mt-1">Circulated guidelines, manuals, and presentation decks.</p>
                 <div className="mt-4 space-y-2 text-xs">
                   {["IMTS 2026 Concepts and Definitions.pdf", "MSITS 2026 Compilation Guide.pdf", "UNSD Technical Discussion Draft.pdf"].map((file, i) => (
