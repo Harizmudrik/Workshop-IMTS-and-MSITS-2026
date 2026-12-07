@@ -38,6 +38,7 @@ import {
   Plane,
   Wifi,
   UserCheck,
+  Video,
 } from "lucide-react";
 
 /* ================================================================
@@ -49,6 +50,7 @@ const BPS_MAP_URL = "https://maps.app.goo.gl/6JR4BWwpmrwfWMvz9";
 const REGISTRATION_URL = "http://s.bps.go.id/registform";
 const AGENDA_PDF_URL = "https://s.bps.go.id/agenda_imts_msits_2026";
 const MATERIALS_URL = "https://s.bps.go.id/materials_ws_2026";
+const ZOOM_URL = "https://s.bps.go.id/imts_msits_26";
 
 const delegates = [
   { name: "Indonesia", src: "/assets/benderaIndo.avif", isHost: true },
@@ -1118,7 +1120,7 @@ export default function BimpEagaLandingPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5 max-w-7xl mx-auto">
             {/* Direct Registration Card */}
             <a
               href={REGISTRATION_URL}
@@ -1221,6 +1223,30 @@ export default function BimpEagaLandingPage() {
                 <ArrowUpRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-orange-500 transition-all flex-shrink-0 ml-1" />
               </button>
             ))}
+
+            {/* Direct Zoom Link Card */}
+            <a
+              href={ZOOM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between px-4 py-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:scale-[1.02] hover:border-sky-300 transition-all duration-200 text-left"
+              title="Join Workshop Zoom Meeting"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors bg-sky-50 text-sky-600 group-hover:bg-sky-600 group-hover:text-white">
+                  <Video className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <span className="font-bold text-xs sm:text-sm text-slate-800 block truncate group-hover:text-sky-600 transition-colors">
+                    Zoom Link
+                  </span>
+                  <span className="text-[10px] text-slate-400 block truncate">
+                    Virtual Meeting Room
+                  </span>
+                </div>
+              </div>
+              <ArrowUpRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-sky-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 ml-1" />
+            </a>
           </div>
         </div>
       </section>
@@ -2137,6 +2163,16 @@ export default function BimpEagaLandingPage() {
                     className="hover:text-orange-400 transition-colors inline-flex items-center gap-1"
                   >
                     <ExternalLink className="w-3 h-3 text-orange-400" /> Workshop Materials
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={ZOOM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-sky-400 transition-colors inline-flex items-center gap-1"
+                  >
+                    <Video className="w-3 h-3 text-sky-400" /> Zoom Link
                   </a>
                 </li>
                 <li>
