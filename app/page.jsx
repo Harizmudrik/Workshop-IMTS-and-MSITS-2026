@@ -51,6 +51,7 @@ const REGISTRATION_URL = "http://s.bps.go.id/registform";
 const AGENDA_PDF_URL = "https://s.bps.go.id/agenda_imts_msits_2026";
 const MATERIALS_URL = "https://s.bps.go.id/materials_ws_2026";
 const ZOOM_URL = "https://s.bps.go.id/imts_msits_26";
+const MOMENTS_URL = "https://s.bps.go.id/moments_ws_imts_msits_2026";
 
 const delegates = [
   { name: "Indonesia", src: "/assets/benderaIndo.avif", isHost: true },
@@ -1192,23 +1193,40 @@ export default function BimpEagaLandingPage() {
               <ArrowUpRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-orange-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 ml-1" />
             </a>
 
+            {/* Direct Moments Link Card */}
+            <a
+              href={MOMENTS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between px-4 py-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:scale-[1.02] hover:border-emerald-300 transition-all duration-200 text-left"
+              title="Open Documentation & Moments Gallery"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white">
+                  <Camera className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <span className="font-bold text-xs sm:text-sm text-slate-800 block truncate group-hover:text-emerald-600 transition-colors">
+                    Moments
+                  </span>
+                  <span className="text-[10px] text-slate-400 block truncate">
+                    Documentation &amp; Moments
+                  </span>
+                </div>
+              </div>
+              <ArrowUpRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-emerald-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0 ml-1" />
+            </a>
+
             {[
-              { key: "moments", label: "Moments", sub: "Photo Gallery", Icon: Camera, color: "emerald" },
               { key: "certificate", label: "Certificate", sub: "Attendance Certificate", Icon: Award, color: "amber" },
-            ].map(({ key, label, sub, Icon, color }) => (
+            ].map(({ key, label, sub, Icon }) => (
               <button
                 key={key}
                 onClick={() => setActiveModal(key)}
                 className="group flex items-center justify-between px-4 py-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:scale-[1.02] hover:border-orange-300 transition-all duration-200 text-left"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div
-                    className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${
-                      color === "emerald"
-                        ? "bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white"
-                        : "bg-amber-50 text-amber-600 group-hover:bg-amber-600 group-hover:text-white"
-                    }`}
-                  >
+                  <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors bg-amber-50 text-amber-600 group-hover:bg-amber-600 group-hover:text-white">
                     <Icon className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
@@ -2177,6 +2195,16 @@ export default function BimpEagaLandingPage() {
                 </li>
                 <li>
                   <a
+                    href={MOMENTS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-emerald-400 transition-colors inline-flex items-center gap-1"
+                  >
+                    <Camera className="w-3 h-3 text-emerald-400" /> Documentation &amp; Moments
+                  </a>
+                </li>
+                <li>
+                  <a
                     href={UNDP_MAP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -2501,7 +2529,19 @@ export default function BimpEagaLandingPage() {
                 <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
                   <Camera className="w-5 h-5" />
                 </div>
-                <h3 className="text-base font-bold text-[#0B1E43]">Documentation & Moments</h3>
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <h3 className="text-base font-bold text-[#0B1E43]">Documentation &amp; Moments</h3>
+                  <a
+                    href={MOMENTS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-all"
+                  >
+                    <Camera className="w-3.5 h-3.5" />
+                    <span>Open Gallery</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
                 <p className="text-xs text-slate-500 mt-1">Photo highlights from session deliberations and cultural tours.</p>
                 <div className="mt-4 grid grid-cols-2 gap-2.5">
                   {["kantorBPS", "jakartamonas", "masjid", "kotatua"].map((name, i) => (
